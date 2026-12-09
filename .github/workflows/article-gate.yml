@@ -36,7 +36,7 @@ jobs:
       - name: Validate and propose pending article(s)
         env:
           CHANNEL_WORKER_URL: ${{ secrets.CHANNEL_WORKER_URL }}
-          CHANNEL_PREVIEW_SECRET: ${{ secrets.CHANNEL_PREVIEW_SECRET }}
+          ARTICLE_GATE_SECRET_ZOTOPIE: ${{ secrets.ARTICLE_GATE_SECRET_ZOTOPIE }}
           INPUT_FILE: ${{ github.event.inputs.file }}
         run: |
           set -euo pipefail

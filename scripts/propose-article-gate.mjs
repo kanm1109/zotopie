@@ -147,9 +147,9 @@ const payload = {
 };
 
 const workerUrl = (process.env.CHANNEL_WORKER_URL || '').replace(/\/+$/, '');
-const secret = process.env.CHANNEL_PREVIEW_SECRET || '';
+const secret = process.env.ARTICLE_GATE_SECRET_ZOTOPIE || process.env.CHANNEL_PREVIEW_SECRET || '';
 if (!workerUrl || !secret) {
-  console.error('Missing CHANNEL_WORKER_URL or CHANNEL_PREVIEW_SECRET');
+  console.error('Missing CHANNEL_WORKER_URL or ARTICLE_GATE_SECRET_ZOTOPIE');
   process.exit(1);
 }
 
