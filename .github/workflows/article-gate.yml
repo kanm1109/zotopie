@@ -1,0 +1,59 @@
+name: Article Gate (Telegram Approval)
+
+on:
+  push:
+    branches-ignore:
+      - main
+    paths:
+      - 'content/articles/pending/*.md'
+  workflow_dispatch:
+    inputs:
+      file:
+        description: 'Relative path to pending .md article'
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  validate-and-propose:
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate and propose pending article(s)
+        env:
+          CHANNEL_WORKER_URL: ${{ secrets.CHANNEL_WORKER_URL }}
+          CHANNEL_PREVIEW_SECRET: ${{ secrets.CHANNEL_PREVIEW_SECRET }}
+          INPUT_FILE: ${{ github.event.inputs.file }}
+        run: |
+          set -euo pipefail
+          CHANGED_FILES=$(git diff --name-only origin/main...HEAD | paste -sd, - || true)
+          export CHANGED_FILES
+
+          if [ -n "$INPUT_FILE" ]; then
+            node scripts/propose-article-gate.mjs --file "$INPUT_FILE" --changed-files "$CHANGED_FILES"
+            exit 0
+          fi
+
+          FILES=$(git diff --name-only --diff-filter=AM HEAD^ HEAD -- 'content/articles/pending/*.md' || true)
+          if [ -z "$FILES" ]; then
+            echo "No pending article added/modified in HEAD commit."
+            exit 0
+          fi
+
+          for f in $FILES; do
+            node scripts/propose-article-gate.mjs --file "$f" --changed-files "$CHANGED_FILES" || true
+          done

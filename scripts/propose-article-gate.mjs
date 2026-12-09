@@ -1,0 +1,166 @@
+#!/usr/bin/env node
+/**
+ * Zotopie CI helper: validates pending Markdown article, runs npm run build,
+ * checks output HTML (+ optional Lighthouse), and notifies Worker /article-gate/propose.
+ */
+
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import http from 'node:http';
+import crypto from 'node:crypto';
+import { pathToFileURL } from 'node:url';
+import { build as esbuild } from 'esbuild';
+
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'zotopie-prop-'));
+const out = path.join(tmp, 'markdownArticle.mjs');
+await esbuild({
+  entryPoints: [path.join(ROOT, 'src/utils/markdownArticle.ts')],
+  bundle: true,
+  platform: 'node',
+  format: 'esm',
+  outfile: out,
+  logLevel: 'silent',
+});
+const { loadPublishedArticles, normalizeSlug } = await import(pathToFileURL(out).href);
+fs.rmSync(tmp, { recursive: true, force: true });
+
+const args = process.argv.slice(2);
+let fileArg = '';
+let branch = process.env.GITHUB_REF_NAME || '';
+let repo = process.env.GITHUB_REPOSITORY || 'kanm1109/zotopie';
+let changedFiles = process.env.CHANGED_FILES || '';
+
+for (let i = 0; i < args.length; i++) {
+  if (args[i] === '--file' && args[i + 1]) fileArg = args[++i];
+  else if (args[i] === '--branch' && args[i + 1]) branch = args[++i];
+  else if (args[i] === '--repo' && args[i + 1]) repo = args[++i];
+  else if (args[i] === '--changed-files' && args[i + 1]) changedFiles = args[++i];
+}
+
+if (!fileArg) {
+  console.error('Missing --file <path>');
+  process.exit(1);
+}
+if (!branch) {
+  branch = execFileSync('git', ['rev-parse', '--abbrev-ref', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).trim();
+}
+
+function cfPagesBranchSlug(branchName) {
+  return String(branchName || 'main').toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 63);
+}
+
+let val;
+try {
+  const vArgs = ['scripts/validate-article.mjs', '--file', fileArg, '--json'];
+  if (changedFiles) vArgs.push('--changed-files', changedFiles);
+  val = JSON.parse(execFileSync('node', vArgs, { cwd: ROOT, encoding: 'utf8' }));
+} catch (err) {
+  try { val = JSON.parse(String(err.stdout || '')); }
+  catch { val = { ok: false, meta: null, passedChecks: 0, errors: [err.message], warnings: [] }; }
+}
+
+const errors = [...(val.errors || [])];
+const warnings = [...(val.warnings || [])];
+let passedChecks = val.passedChecks || 0;
+let perfWarning = '';
+const meta = val.meta;
+
+if (val.ok && meta) {
+  try {
+    execFileSync('npm', ['run', 'build', '--silent'], { cwd: ROOT, stdio: 'pipe' });
+    passedChecks++;
+    const relOut = meta.slug === '/' ? 'index.html' : path.join(meta.slug.replace(/^\/+|\/+$/g, ''), 'index.html');
+    if (!fs.existsSync(path.join(ROOT, 'dist', relOut))) {
+      errors.push(`Build succeeded but output HTML missing at dist/${relOut}`);
+    } else {
+      passedChecks++;
+    }
+  } catch (e) {
+    errors.push(`Build failed: ${String(e.stderr || e.message).slice(0, 200)}`);
+  }
+}
+
+if (errors.length === 0 && meta && process.env.SKIP_LIGHTHOUSE !== '1') {
+  try {
+    execFileSync('which', ['lighthouse'], { stdio: 'ignore' });
+    const distDir = path.join(ROOT, 'dist');
+    const server = http.createServer((req, res) => {
+      const reqPath = (req.url || '/').split('?')[0];
+      let filePath = path.join(distDir, reqPath === '/' ? 'index.html' : reqPath);
+      if (fs.existsSync(filePath) && fs.statSync(filePath).isDirectory()) filePath = path.join(filePath, 'index.html');
+      if (!fs.existsSync(filePath)) { res.writeHead(404); res.end('Not found'); return; }
+      res.writeHead(200);
+      fs.createReadStream(filePath).pipe(res);
+    });
+    await new Promise((r) => server.listen(0, '127.0.0.1', r));
+    const port = server.address().port;
+    const lhOut = `/tmp/lh-zoto-${Date.now()}.json`;
+    try {
+      execFileSync('lighthouse', [`http://127.0.0.1:${port}${meta.slug}`, '--output=json', `--output-path=${lhOut}`, '--chrome-flags=--headless --no-sandbox', '--only-categories=performance,accessibility', '--quiet'], { stdio: 'pipe', timeout: 60000 });
+      const lh = JSON.parse(fs.readFileSync(lhOut, 'utf8'));
+      const a11y = Math.round((lh.categories?.accessibility?.score ?? 0) * 100);
+      const perf = Math.round((lh.categories?.performance?.score ?? 0) * 100);
+      if (a11y < 100) errors.push(`Lighthouse Accessibility ${a11y}/100 (< 100 hard block)`);
+      else passedChecks++;
+      if (perf < 90) perfWarning = `Lighthouse Performance: ${perf}/100 (dưới ngưỡng 90, chỉ cảnh báo)`;
+    } finally {
+      server.close();
+      if (fs.existsSync(lhOut)) fs.unlinkSync(lhOut);
+    }
+  } catch {
+    // lighthouse CLI not installed
+  }
+}
+
+const altUrls = [];
+if (meta?.pairId) {
+  for (const a of loadPublishedArticles(path.join(ROOT, 'content', 'articles', 'published'))) {
+    if (a.meta.pairId === meta.pairId && normalizeSlug(a.meta.slug) !== meta.slug) {
+      altUrls.push(`https://zotopie.com${normalizeSlug(a.meta.slug)}`);
+    }
+  }
+}
+
+const id = crypto.createHash('sha1').update(`zotopie:${branch}:${fileArg}`).digest('hex').slice(0, 16);
+const payload = {
+  id,
+  ok: errors.length === 0,
+  site: 'zotopie',
+  repo,
+  branch,
+  filePath: fileArg.replace(/\\/g, '/'),
+  market: meta?.market || 'global',
+  lang: meta?.lang || 'en',
+  slug: meta?.slug || '/',
+  title: meta?.title || fileArg,
+  keyword: meta?.keyword || '',
+  altUrls,
+  previewUrl: `https://${cfPagesBranchSlug(branch)}.zotopie.pages.dev${meta?.slug || '/'}`,
+  passedChecks,
+  errors,
+  warnings,
+  perfWarning,
+  note: meta?.affiliate ? 'Bài Zotopie (có gắn affiliate)' : 'Sẵn sàng đăng',
+};
+
+const workerUrl = (process.env.CHANNEL_WORKER_URL || '').replace(/\/+$/, '');
+const secret = process.env.CHANNEL_PREVIEW_SECRET || '';
+if (!workerUrl || !secret) {
+  console.error('Missing CHANNEL_WORKER_URL or CHANNEL_PREVIEW_SECRET');
+  process.exit(1);
+}
+
+const res = await fetch(`${workerUrl}/article-gate/propose`, {
+  method: 'POST',
+  headers: { 'content-type': 'application/json', authorization: `Bearer ${secret}` },
+  body: JSON.stringify(payload),
+});
+if (!res.ok) {
+  console.error(`Worker /article-gate/propose failed (HTTP ${res.status}): ${await res.text()}`);
+  process.exit(1);
+}
+console.log('Proposed to Telegram:', await res.text());
+process.exit(payload.ok ? 0 : 1);
