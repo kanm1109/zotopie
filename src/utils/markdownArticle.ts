@@ -245,7 +245,14 @@ export function renderMarkdownToHtml(md: string, affiliate = false): string {
   return out.join('\n');
 }
 
-export function loadPublishedArticles(dir = path.resolve(process.cwd(), 'content/articles/published')): PublishedArticle[] {
+export function isArticlePreviewBuild(): boolean {
+  if (process.env.SITE_ENV === 'production') return false;
+  if (process.env.ARTICLE_PREVIEW === '1') return true;
+  const cfBranch = (process.env.CF_PAGES_BRANCH || '').trim();
+  return Boolean(cfBranch && cfBranch !== 'main');
+}
+
+function readArticlesFromDir(dir: string): PublishedArticle[] {
   if (!fs.existsSync(dir)) return [];
   const items: PublishedArticle[] = [];
   for (const name of fs.readdirSync(dir).sort()) {
@@ -259,4 +266,21 @@ export function loadPublishedArticles(dir = path.resolve(process.cwd(), 'content
     }
   }
   return items;
+}
+
+export function loadPublishedArticles(
+  dir = path.resolve(process.cwd(), 'content/articles/published'),
+  includePending: boolean = isArticlePreviewBuild(),
+): PublishedArticle[] {
+  const pub = readArticlesFromDir(dir);
+  if (!includePending) return pub;
+  const seen = new Set(pub.map((a) => a.meta.slug));
+  const pendingDir = path.resolve(process.cwd(), 'content/articles/pending');
+  for (const a of readArticlesFromDir(pendingDir)) {
+    if (!seen.has(a.meta.slug)) {
+      seen.add(a.meta.slug);
+      pub.push(a);
+    }
+  }
+  return pub;
 }

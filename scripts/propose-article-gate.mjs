@@ -70,7 +70,7 @@ const meta = val.meta;
 
 if (val.ok && meta) {
   try {
-    execFileSync('npm', ['run', 'build', '--silent'], { cwd: ROOT, stdio: 'pipe' });
+    execFileSync('npm', ['run', 'build', '--silent'], { cwd: ROOT, env: { ...process.env, ARTICLE_PREVIEW: '1' }, stdio: 'pipe' });
     passedChecks++;
     const relOut = meta.slug === '/' ? 'index.html' : path.join(meta.slug.replace(/^\/+|\/+$/g, ''), 'index.html');
     if (!fs.existsSync(path.join(ROOT, 'dist', relOut))) {
