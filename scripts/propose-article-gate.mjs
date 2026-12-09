@@ -49,7 +49,7 @@ if (!branch) {
 }
 
 function cfPagesBranchSlug(branchName) {
-  return String(branchName || 'main').toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 63);
+  return String(branchName || 'main').toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 28).replace(/-+$/, '');
 }
 
 let val;
