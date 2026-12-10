@@ -124,10 +124,42 @@ if (meta?.pairId) {
   }
 }
 
+let infraError = false;
+const previewUrl = `https://${cfPagesBranchSlug(branch)}.zotopie.pages.dev${meta?.slug || '/'}`;
+if (errors.length === 0 && meta?.slug && process.env.DRY_RUN !== '1') {
+  let previewOk = false;
+  let lastStatus = 0;
+  for (let attempt = 0; attempt < 9; attempt++) {
+    try {
+      const pr = await fetch(previewUrl, { method: 'GET', redirect: 'manual' });
+      lastStatus = pr.status;
+      if (pr.status === 200) {
+        const html = await pr.text();
+        if (!meta.title || html.includes(meta.title) || html.includes(meta.h1 || '')) {
+          previewOk = true;
+          break;
+        }
+      }
+    } catch {
+      lastStatus = 0;
+    }
+    if (attempt < 8) await new Promise((r) => setTimeout(r, 10000));
+  }
+  if (!previewOk) {
+    infraError = true;
+    errors.push(`Link xem trước chưa mở được (HTTP ${lastStatus || 'timeout'}) tại ${previewUrl}`);
+  } else {
+    passedChecks++;
+  }
+}
+
+const runUrl = process.env.GITHUB_RUN_ID ? `https://github.com/${repo}/actions/runs/${process.env.GITHUB_RUN_ID}` : '';
 const id = crypto.createHash('sha1').update(`zotopie:${branch}:${fileArg}`).digest('hex').slice(0, 16);
 const payload = {
   id,
   ok: errors.length === 0,
+  infraError,
+  runUrl,
   site: 'zotopie',
   repo,
   branch,
@@ -138,7 +170,7 @@ const payload = {
   title: meta?.title || fileArg,
   keyword: meta?.keyword || '',
   altUrls,
-  previewUrl: `https://${cfPagesBranchSlug(branch)}.zotopie.pages.dev${meta?.slug || '/'}`,
+  previewUrl,
   passedChecks,
   errors,
   warnings,

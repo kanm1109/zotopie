@@ -220,7 +220,8 @@ function renderInline(md: string, affiliate: boolean): string {
 }
 
 export function renderMarkdownToHtml(md: string, affiliate = false): string {
-  const lines = md.replace(/\r\n/g, '\n').split('\n');
+  const cleaned = md.replace(/\r\n/g, '\n').replace(/<!--[\s\S]*?-->/g, '');
+  const lines = cleaned.split('\n');
   const out: string[] = [];
   let inList = false;
 
