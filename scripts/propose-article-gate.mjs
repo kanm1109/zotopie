@@ -129,7 +129,7 @@ const previewUrl = `https://${cfPagesBranchSlug(branch)}.zotopie.pages.dev${meta
 if (errors.length === 0 && meta?.slug && process.env.DRY_RUN !== '1') {
   let previewOk = false;
   let lastStatus = 0;
-  for (let attempt = 0; attempt < 9; attempt++) {
+  for (let attempt = 0; attempt < 18; attempt++) {
     try {
       const pr = await fetch(previewUrl, { method: 'GET', redirect: 'manual' });
       lastStatus = pr.status;
@@ -143,7 +143,7 @@ if (errors.length === 0 && meta?.slug && process.env.DRY_RUN !== '1') {
     } catch {
       lastStatus = 0;
     }
-    if (attempt < 8) await new Promise((r) => setTimeout(r, 10000));
+    if (attempt < 17) await new Promise((r) => setTimeout(r, 10000));
   }
   if (!previewOk) {
     infraError = true;
