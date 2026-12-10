@@ -1,4 +1,4 @@
-﻿---
+---
 import bestPages from "../../data/best-pages.json";
 import allTools from "../../data/generated/tools-enriched.json";
 import MainLayout from "../../layouts/MainLayout.astro";
@@ -26,7 +26,14 @@ const freeCount = pageTools.filter(
   (t) => t.pricing === "Free" || t.pricing === "Freemium"
 ).length;
 
-// Compare pairs between top 3 tools
+// Compare pairs between top 3 tools (only pairs that exist in /compare/[pair]/)
+const validComparePairs = new Set<string>();
+for (const tool of allTools) {
+  if (!tool.alternatives?.length) continue;
+  for (const altSlug of tool.alternatives) {
+    validComparePairs.add([tool.slug, altSlug].sort().join("-vs-"));
+  }
+}
 type ComparePair = { label: string; slug: string };
 const top3 = pageTools.slice(0, 3);
 const comparePairs: ComparePair[] = [];
@@ -35,7 +42,9 @@ for (let i = 0; i < top3.length; i++) {
     const a = top3[i].slug;
     const b = top3[j].slug;
     const pairSlug = [a, b].sort().join("-vs-");
-    comparePairs.push({ label: `${top3[i].name} vs ${top3[j].name}`, slug: pairSlug });
+    if (validComparePairs.has(pairSlug)) {
+      comparePairs.push({ label: `${top3[i].name} vs ${top3[j].name}`, slug: pairSlug });
+    }
   }
 }
 

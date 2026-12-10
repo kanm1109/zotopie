@@ -23,7 +23,7 @@ const {
 	featured = false,
 } = Astro.props;
 
-const articleUrl = `/${category}/${slug}/`;
+const articleUrl = category === 'best' ? `/best/guides/${slug}/` : `/${category}/${slug}/`;
 ---
 
 <article class:list={['card', { featured }]}>
