@@ -1,0 +1,118 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+
+const pageTitle = "Embed the Link-in-Bio Fee Calculator | Zotopie";
+const pageDesc =
+  "Embed Zotopie's free, responsive link-in-bio fee calculator (Linktree, Beacons, Stan Store) on your blog or website in seconds.";
+
+const embedCode = `<iframe
+  data-zotopie-embed
+  src="https://zotopie.com/embed/link-in-bio-fee-calculator/"
+  title="Link-in-Bio Fee Calculator — Zotopie"
+  style="width:100%;height:420px;border:1px solid #e5e7eb;border-radius:14px;"
+  loading="lazy"
+></iframe>
+<script>
+window.addEventListener('message', function (e) {
+  if (e.origin !== 'https://zotopie.com' || !e.data || e.data.type !== 'zotopie-embed-resize') return;
+  document.querySelectorAll('iframe[data-zotopie-embed]').forEach(function (f) {
+    if (f.src.indexOf(e.data.path) !== -1 && e.data.height > 200) {
+      f.style.height = e.data.height + 'px';
+    }
+  });
+});
+</script>
+<p style="font-size:12px">Link-in-bio fee calculator by <a href="https://zotopie.com/tools/link-in-bio-fee-calculator/">Zotopie</a></p>`;
+---
+
+<MainLayout title={pageTitle} description={pageDesc}>
+  <div class="breadcrumb">
+    <a href="/">Home</a> &rsaquo; <a href="/tools/link-in-bio-fee-calculator/">Fee Calculator</a> &rsaquo; <span>Embed</span>
+  </div>
+
+  <h1>Embed the Link-in-Bio Fee Calculator</h1>
+  <p class="intro">
+    Add Zotopie's interactive link-in-bio fee calculator (Linktree, Beacons, Stan Store) to your blog
+    post or resource page. Free, responsive, and always synced with the latest pricing.
+  </p>
+
+  <section class="card">
+    <h2>How to embed in 3 steps</h2>
+    <ol class="steps">
+      <li>Click <strong>Copy embed code</strong> below.</li>
+      <li>Paste the snippet into your WordPress (Custom HTML block), Ghost, Webflow, or HTML page.</li>
+      <li>Publish — the built-in resize script adjusts the iframe height automatically on mobile and desktop.</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>Link-in-Bio Fee Calculator Widget</h2>
+      <a class="full-link" href="/tools/link-in-bio-fee-calculator/">Open full page &rarr;</a>
+    </div>
+
+    <div class="code-wrap">
+      <pre class="code-box"><code id="embed-code">{embedCode}</code></pre>
+      <button type="button" id="copy-btn" class="copy-btn">Copy embed code</button>
+    </div>
+
+    <div class="preview-wrap">
+      <h3>Live preview</h3>
+      <iframe
+        data-zotopie-embed
+        src="/embed/link-in-bio-fee-calculator/"
+        title="Link-in-Bio Fee Calculator — Zotopie"
+        style="width:100%;height:420px;border:1px solid #e5e7eb;border-radius:14px;background:#f9fafb;"
+        loading="lazy"
+      ></iframe>
+    </div>
+  </section>
+
+  <script>
+    window.addEventListener("message", function (e) {
+      if (!e.data || e.data.type !== "zotopie-embed-resize") return;
+      document.querySelectorAll("iframe[data-zotopie-embed]").forEach(function (f) {
+        if (f instanceof HTMLIFrameElement && f.src.indexOf(e.data.path) !== -1 && e.data.height > 200) {
+          f.style.height = e.data.height + "px";
+        }
+      });
+    });
+
+    const copyBtn = document.getElementById("copy-btn");
+    const codeEl = document.getElementById("embed-code");
+    if (copyBtn && codeEl) {
+      copyBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(codeEl.textContent || "");
+          copyBtn.textContent = "Copied!";
+          setTimeout(() => { copyBtn.textContent = "Copy embed code"; }, 2000);
+        } catch {
+          copyBtn.textContent = "Copy failed";
+        }
+      });
+    }
+  </script>
+
+  <style>
+    .breadcrumb { font-size: 0.875rem; color: #9ca3af; padding: 24px 0 0; margin-bottom: 24px; }
+    .breadcrumb a { color: #6b7280; }
+    h1 { font-size: 2rem; font-weight: 800; color: #111827; margin: 0 0 12px; line-height: 1.15; }
+    .intro { font-size: 1.05rem; color: #4b5563; line-height: 1.7; max-width: 780px; margin-bottom: 24px; }
+    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 24px; margin-bottom: 24px; max-width: 860px; }
+    .card h2 { font-size: 1.25rem; font-weight: 700; color: #111827; margin: 0 0 12px; }
+    .card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
+    .card-head h2 { margin: 0; }
+    .full-link { font-size: 0.9rem; color: #6d28d9; font-weight: 600; text-decoration: none; }
+    .full-link:hover { text-decoration: underline; }
+    .steps { margin: 0; padding-left: 20px; color: #374151; line-height: 1.75; }
+    .code-wrap { position: relative; margin-bottom: 20px; }
+    .code-box { background: #111827; color: #f9fafb; padding: 16px; border-radius: 10px; overflow-x: auto; font-size: 0.82rem; line-height: 1.55; margin: 0 0 12px; }
+    .copy-btn { background: #6d28d9; color: #fff; border: none; border-radius: 8px; padding: 10px 18px; font-weight: 700; font-size: 0.9rem; cursor: pointer; }
+    .copy-btn:hover { background: #5b21b6; }
+    .preview-wrap h3 { font-size: 1rem; font-weight: 700; color: #374151; margin: 0 0 10px; }
+    @media (max-width: 640px) {
+      h1 { font-size: 1.6rem; }
+      .card { padding: 16px; }
+    }
+  </style>
+</MainLayout>

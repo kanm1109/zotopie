@@ -37,3 +37,8 @@
 # Redirect pages: no-cache (don't cache, they track clicks)
 /go/*
   Cache-Control: no-store, no-cache, must-revalidate
+
+# Embed widget route: allow third-party iframe embedding
+/embed/link-in-bio-fee-calculator/*
+  ! X-Frame-Options
+  Content-Security-Policy: frame-ancestors *
