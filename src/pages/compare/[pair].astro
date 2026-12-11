@@ -1,4 +1,4 @@
-﻿---
+---
 import tools from "../../data/generated/tools-enriched.json";
 import taxonomies from "../../data/taxonomies.json";
 import MainLayout from "../../layouts/MainLayout.astro";
@@ -15,7 +15,15 @@ export async function getStaticPaths() {
     }
   }
 
+  const REDIRECTED_PAIRS = new Set([
+    "copyleaks-vs-gptzero",
+    "gptzero-vs-turnitin",
+    "copyleaks-vs-originality-ai",
+    "jasper-vs-rytr",
+  ]);
+
   return [...pairs].flatMap((pair) => {
+    if (REDIRECTED_PAIRS.has(pair)) return [];
     const slugA = tools.find((t) => pair.startsWith(t.slug + "-vs-"))?.slug;
     const slugB = tools.find((t) => pair.endsWith("-vs-" + t.slug))?.slug;
     if (!slugA || !slugB) return [];
