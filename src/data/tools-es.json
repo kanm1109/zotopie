@@ -30,7 +30,7 @@
     "affiliate": true,
     "affiliateApproved": true,
     "description": "Página link en bio con tienda, email y kit de medios en una sola cuenta gratuita: comisión del 9% hasta pagar $30 al mes por 0%.",
-    "overview": "Beacons combina una página link en bio con tienda, email marketing, kit de medios y un asistente de configuración con IA (Beam) en una sola cuenta. Precios verificados el 24 de noviembre de 2026 (USD, facturación mensual): Gratis $0, Creator $10 al mes, Creator Plus $30 al mes, Creator Max $100 al mes. Comisión por venta: 9% en Gratis y Creator, 0% en Creator Plus y Max. Envíos de email: 50 al mes en Gratis, 500 en Creator y sin límite mensual en Creator Plus. Creator Plus añade cursos ilimitados con alojamiento de video y membresías.",
+    "overview": "Beacons combina una página link en bio con tienda, email marketing, kit de medios y un asistente de configuración con IA (Beam) en una sola cuenta. Precios verificados el 10 de diciembre de 2026 (USD, facturación mensual): Gratis $0, Creator $10 al mes, Creator Plus $30 al mes, Creator Max $100 al mes. Comisión por venta: 9% en Gratis y Creator, 0% en Creator Plus y Max. Envíos de email: 50 al mes en Gratis, 500 en Creator y sin límite mensual en Creator Plus. Creator Plus añade cursos ilimitados con alojamiento de video y membresías.",
     "pros": [
       "El plan gratuito incluye tienda, email (50 envíos al mes), kit de medios y configuración con IA: ninguna otra herramienta da tanto gratis",
       "Creator Plus ($30 al mes) baja la comisión al 0% y añade cursos y membresías ilimitados",
@@ -56,7 +56,7 @@
   {
     "slug": "stan-store",
     "description": "Tienda para creadores con cursos, reservas y membresías: $29 al mes, 0% de comisión, sin plan gratuito.",
-    "overview": "Stan Store es una tienda link en bio creada para creadores que venden productos digitales, cursos, reservas y membresías. Precios verificados el 24 de noviembre de 2026 (USD, facturación mensual): Creator $29 al mes ($300 al año), Creator Pro $99 al mes ($948 al año), ambos con prueba gratuita de 14 días y sin plan gratuito. Stan cobra 0% de comisión por transacción en ambos planes; aun así pagas el procesamiento de Stripe o PayPal (normalmente 2,9% + $0,30 por pago con tarjeta).",
+    "overview": "Stan Store es una tienda link en bio creada para creadores que venden productos digitales, cursos, reservas y membresías. Precios verificados el 10 de diciembre de 2026 (USD, facturación mensual): Creator $29 al mes ($300 al año), Creator Pro $99 al mes ($948 al año), ambos con prueba gratuita de 14 días y sin plan gratuito. Stan cobra 0% de comisión por transacción en ambos planes; aun así pagas el procesamiento de Stripe o PayPal (normalmente 2,9% + $0,30 por pago con tarjeta).",
     "pros": [
       "0% de comisión en ambos planes: Stan no se queda nada por venta",
       "Cursos, reservas, membresías y productos digitales, todo en el plan de $29",
@@ -65,17 +65,17 @@
     ],
     "cons": [
       "No hay plan gratuito: $29 al mes antes de tu primera venta",
-      "Según se informa, un dominio propio requiere el plan Creator Max ($299 al mes), que no aparece en la página de precios",
+      "Un dominio propio requiere el plan Creator Max ($299 al mes, listado en la comparación de planes del centro de ayuda de Stan, actualizada el 27 nov 2026)",
       "Menos herramientas gratuitas alrededor de la tienda (sin email integrado como Beacons ni página de enlaces gratis como Linktree)",
       "Creator Pro a $99 al mes es un salto grande por funciones que la mayoría de creadores independientes aún no necesita"
     ],
     "bestFor": [
       "Coaches que venden cursos, reservas y membresías",
-      "Creadores con ventas estables por encima de ~$320 al mes (donde $29 fijos superan una comisión del 9%)",
+      "Creadores con ventas estables por encima de ~$322 al mes (donde $29 fijos superan una comisión del 9%)",
       "Vendedores que quieren un solo checkout para todo, no una página de enlaces más una tienda aparte"
     ],
     "verdict": {
-      "summary": "Stan Store es la opción más barata cuando vendes de forma constante: $29 al mes fijos con 0% de comisión superan una comisión del 9% a partir de unos $320 al mes en ventas. La pega es que los $29 empiezan antes de tu primera venta, así que solo tiene sentido cuando ya estás vendiendo."
+      "summary": "Stan Store es la opción más barata cuando vendes de forma constante: $29 al mes fijos con 0% de comisión superan una comisión del 9% a partir de unos $322 al mes en ventas. La pega es que los $29 empiezan antes de tu primera venta, así que solo tiene sentido cuando ya estás vendiendo."
     }
   }
 ]
