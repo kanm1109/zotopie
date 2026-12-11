@@ -30,7 +30,8 @@ export default defineConfig({
 				!page.startsWith('https://zotopie.com/blog/') &&
 				!page.startsWith('https://zotopie.com/threads/') &&
 				!page.startsWith('https://zotopie.com/extensions/') &&
-				!page.startsWith('https://zotopie.com/marketing/')
+				!page.startsWith('https://zotopie.com/marketing/') &&
+				!page.startsWith('https://zotopie.com/tags/')
 				);
 			},
 			serialize(item) {
