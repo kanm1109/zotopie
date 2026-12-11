@@ -1,6 +1,6 @@
 ---
 title: "Linktree vs Later vs Beacons: Cheapest? (2026)"
-description: "Under ~$189/month Beacons Free is cheapest; above that, Linktree Pro. Later never wins on price alone. Fees checked 24 Nov 2026."
+description: "Under ~$189/month Beacons Free is cheapest; above that, Linktree Pro. Later never wins on price alone. Fees checked 10 Dec 2026."
 publishDate: 2026-11-24
 author: "Zotopie Team"
 tags: ["Linktree", "Later", "Beacons", "Link in Bio", "comparison"]
@@ -8,7 +8,7 @@ category: "comparisons"
 draft: false
 ---
 
-Pricing checked: 2026-11-24
+Pricing checked: 2026-12-10
 
 Under ~$189/month in sales, **Beacons Free** is cheapest ($0 plan, 9% per sale). Above ~$189/month, **Linktree Pro** is cheapest ($17/month, 0% seller fee). **Later Link in Bio never wins on price alone** — its Starter plan is $25/month flat, dearer than Linktree Pro's $17 at every sales level — but it is the only one of the three that bundles post scheduling with the link-in-bio page. Run your own numbers in the [fee calculator](/tools/link-in-bio-fee-calculator/).
 
@@ -20,7 +20,7 @@ Under ~$189/month in sales, **Beacons Free** is cheapest ($0 plan, 9% per sale).
 
 | Tool | Free | Paid plans (monthly billing) | Seller fee per sale |
 |---|---|---|---|
-| Linktree | $0 — cannot sell paid products | Starter $9; Pro $17; Premium $35 (annual: $7 / $14 / $30) | Starter 9%; Pro 0%; Premium 0% |
+| Linktree | $0 — cannot sell paid products | Starter $9 (cannot sell); Pro $17; Premium $35 (annual: $7 / $14 / $30) | Starter cannot sell paid products; Pro 0%; Premium 0% |
 | Beacons | $0 — sells at 9% | Creator $10; Creator Plus $30; Creator Max $100 | Free 9%; Creator 9%; Plus 0%; Max 0% |
 | Later Link in Bio | No free plan listed on later.com/pricing — only a 14-day free trial | Starter $25; Growth $50; Scale $110 (billed yearly: $18.75 / $37.50 / $82.50) | No seller fee published on Later's official pricing page |
 
@@ -40,17 +40,16 @@ Under ~$189/month in sales, **Beacons Free** is cheapest ($0 plan, 9% per sale).
 
 Platform cost = plan fee + seller fee. Payment processing is the same wherever the sale is checked out, so it is left out of this table — it does not change the ranking.
 
-| Monthly sales | Beacons Free | Linktree Starter | Linktree Pro | Later Starter |
-|---|---|---|---|---|
-| $100 | $9.00 (9%) | $18.00 ($9 + 9%) | $17.00 | $25.00 |
-| $500 | $45.00 (9%) | $54.00 ($9 + 9%) | $17.00 | $25.00 |
-| $1,000 | $90.00 (9%) | $99.00 ($9 + 9%) | $17.00 | $25.00 |
+| Monthly sales | Beacons Free | Linktree Pro | Later Starter |
+|---|---|---|---|
+| $100 | $9.00 (9%) | $17.00 | $25.00 |
+| $500 | $45.00 (9%) | $17.00 | $25.00 |
+| $1,000 | $90.00 (9%) | $17.00 | $25.00 |
 
 ## Break-even points (show your work)
 
 - **Beacons Free vs Linktree Pro:** 0.09 × S = 17 → S = **$188.89/month ≈ $189**. Below $189, Beacons Free is cheaper; above $189, Linktree Pro is cheaper.
 - **Beacons Free vs Later Starter:** 0.09 × S = 25 → S = **$277.78/month ≈ $278**. Below $278, Beacons Free is cheaper; above $278, Later Starter is cheaper — but Linktree Pro ($17) is cheaper than Later at every volume, so Later still never wins on price alone.
-- **Linktree Starter vs Linktree Pro:** 0.09 × S = 8 → S = **$88.89/month ≈ $89**.
 - **Linktree Pro vs Later Starter:** Pro is $8/month cheaper at every sales level ($17 vs $25, both 0% seller fee).
 
 ## What you keep at $500/month (average order $25, 20 orders, processing $20.50)
@@ -61,11 +60,10 @@ Platform cost = plan fee + seller fee. Payment processing is the same wherever t
 | Later Starter | $25.00 | $454.50 |
 | Beacons Creator Plus | $30.00 | $449.50 |
 | Beacons Free | $45.00 | $434.50 |
-| Linktree Starter | $54.00 | $425.50 |
 
 Note on Later: Later takes no cut of the sale itself — the buyer checks out on your own store, so the $20.50 processing in this table is your store's processing, shown only so the numbers compare like-for-like with the calculator.
 
-![Bar chart: amount kept from $500/month in sales — Linktree Pro $462.50, Later Starter $454.50, Beacons Creator Plus $449.50, Beacons Free $434.50, Linktree Starter $425.50](/images/comparisons/linktree-vs-later-vs-beacons-keeps-500.svg)
+![Bar chart: amount kept from $500/month in sales — Linktree Pro $462.50, Later Starter $454.50, Beacons Creator Plus $449.50, Beacons Free $434.50](/images/comparisons/linktree-vs-later-vs-beacons-keeps-500.svg)
 
 ## What else you get (only verified facts)
 

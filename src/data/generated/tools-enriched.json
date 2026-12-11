@@ -7995,7 +7995,7 @@
       "link-tracking"
     ],
     "simple_icon": "",
-    "overview": "Linktree is the most recognised link-in-bio tool: a single page holding unlimited links, email and phone sign-ups, a QR code and basic analytics on the free plan. Selling paid products needs a paid plan. Prices checked 24 November 2026 (USD, monthly billing; annual billing is cheaper): Free $0, Starter $9/mo, Pro $17/mo, Premium $35/mo. Seller fees: 9% on Starter, 0% on Pro and Premium. The free plan cannot sell paid products.",
+    "overview": "Linktree is the most recognised link-in-bio tool: a single page holding unlimited links, email and phone sign-ups, a QR code and basic analytics on the free plan. Selling paid products needs Pro or Premium. Prices checked 10 December 2026 (USD, monthly billing; annual billing is cheaper): Free $0, Starter $9/mo, Pro $17/mo, Premium $35/mo. Seller fees: Free and Starter cannot sell paid products (free products only); Pro and Premium take 0%.",
     "pros": [
       "Free plan is genuinely usable for a plain link page — unlimited links, QR code, 28 days of analytics",
       "Pro ($17/mo) charges 0% seller fees, so it pays for itself once monthly sales pass a few hundred dollars",
@@ -8007,7 +8007,7 @@
       "You cannot sell paid products on the free plan at all",
       "Prices rose in October 2026 and vary by region — the price you see may differ",
       "Linktree branding stays on the page until Pro",
-      "Starter still takes a 9% seller fee on top of the $9/mo subscription"
+      "Starter cannot sell paid products — it only shares free products, so the $9/mo buys no selling ability (selling starts on Pro at 0%)"
     ],
     "bestFor": [
       "Creators who mainly need a link page",
@@ -8024,7 +8024,7 @@
     "useCases": [],
     "whoShouldAvoid": [],
     "verdict": {
-      "summary": "Linktree is the safe default link-in-bio page, and the free plan covers a plain list of links well. If you sell anything, Pro at $17/mo with 0% seller fees is the plan that makes sense; Starter's 9% fee makes it the worst value for sellers."
+      "summary": "Linktree is the safe default link-in-bio page, and the free plan covers a plain list of links well. If you sell anything, Pro at $17/mo with 0% seller fees is the plan that makes sense; Starter cannot sell at all, so it is not an option for sellers."
     },
     "affiliateProgramExists": false,
     "affiliateApproved": false,
