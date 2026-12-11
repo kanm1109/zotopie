@@ -2,7 +2,7 @@
   {
     "slug": "linktree",
     "description": "La página link en bio por defecto: un enlace que reúne todos tus enlaces, con ventas integradas en los planes de pago.",
-    "overview": "Linktree es la herramienta link en bio más conocida: una sola página con enlaces ilimitados, registro por email y teléfono, código QR y analítica básica en el plan gratuito. Vender productos de pago requiere un plan de pago. Precios verificados el 24 de noviembre de 2026 (USD, facturación mensual; la facturación anual es más barata): Gratis $0, Starter $9 al mes, Pro $17 al mes, Premium $35 al mes. Comisiones por venta: 9% en Starter, 0% en Pro y Premium. El plan gratuito no permite vender productos de pago.",
+    "overview": "Linktree es la herramienta link en bio más conocida: una sola página con enlaces ilimitados, registro por email y teléfono, código QR y analítica básica en el plan gratuito. Vender productos de pago requiere Pro o Premium. Precios verificados el 10 de diciembre de 2026 (USD, facturación mensual; la facturación anual es más barata): Gratis $0, Starter $9 al mes, Pro $17 al mes, Premium $35 al mes. Comisiones por venta: los planes gratuito y Starter no pueden vender productos de pago (solo productos gratuitos); Pro y Premium cobran 0%.",
     "pros": [
       "El plan gratuito sirve de verdad para una página de enlaces sencilla: enlaces ilimitados, código QR y 28 días de analítica",
       "Pro ($17 al mes) cobra 0% de comisión por venta, así que se paga solo cuando las ventas mensuales superan unos cientos de dólares",
@@ -14,7 +14,7 @@
       "No puedes vender productos de pago en el plan gratuito",
       "Los precios subieron en octubre de 2026 y varían según la región: el precio que veas puede ser distinto",
       "La marca de Linktree permanece en la página hasta Pro",
-      "Starter cobra además una comisión del 9% por venta sobre la suscripción de $9 al mes"
+      "Starter no puede vender productos de pago: solo comparte productos gratuitos, así que los $9 al mes no compran ninguna capacidad de venta (vender empieza en Pro con 0%)"
     ],
     "bestFor": [
       "Creadores que solo necesitan una página de enlaces",
@@ -22,7 +22,7 @@
       "Quien quiera la URL link en bio más conocida"
     ],
     "verdict": {
-      "summary": "Linktree es la página link en bio segura por defecto, y el plan gratuito cubre bien una lista sencilla de enlaces. Si vendes algo, Pro a $17 al mes con 0% de comisión es el plan que tiene sentido; la comisión del 9% de Starter lo convierte en la peor opción para vendedores."
+      "summary": "Linktree es la página link en bio segura por defecto, y el plan gratuito cubre bien una lista sencilla de enlaces. Si vendes algo, Pro a $17 al mes con 0% de comisión es el plan que tiene sentido; Starter no puede vender, así que no es una opción para vendedores."
     }
   },
   {
