@@ -24,7 +24,7 @@ await esbuild({
   outfile: out,
   logLevel: 'silent',
 });
-const { loadPublishedArticles, normalizeSlug } = await import(pathToFileURL(out).href);
+const { loadPublishedArticles, normalizeSlug, parseFrontmatter } = await import(pathToFileURL(out).href);
 fs.rmSync(tmp, { recursive: true, force: true });
 
 const args = process.argv.slice(2);
@@ -113,6 +113,61 @@ if (val.ok && meta) {
       errors.push(`Build succeeded but output HTML missing at dist/${relOut}`);
     } else {
       passedChecks++;
+      // Blocking internal link check (seeAlso, crumbs, markdown links)
+      const distDir = path.join(ROOT, 'dist');
+      const rawMd = fs.readFileSync(path.resolve(ROOT, fileArg), 'utf8');
+      const parsed = parseFrontmatter(rawMd);
+      const pendingDir = path.join(ROOT, 'content', 'articles', 'pending');
+      const pendingSlugs = new Set();
+      if (fs.existsSync(pendingDir)) {
+        for (const f of fs.readdirSync(pendingDir)) {
+          if (!f.endsWith('.md')) continue;
+          try {
+            const pd = parseFrontmatter(fs.readFileSync(path.join(pendingDir, f), 'utf8')).data;
+            if (pd.slug) pendingSlugs.add(normalizeSlug(String(pd.slug)));
+          } catch {}
+        }
+      }
+      const candidates = new Set();
+      for (const l of Array.isArray(parsed.data.seeAlso) ? parsed.data.seeAlso : []) {
+        if (l && typeof l === 'object' && l.href) candidates.add(String(l.href));
+      }
+      for (const c of Array.isArray(parsed.data.crumbs) ? parsed.data.crumbs : []) {
+        if (c && typeof c === 'object' && c.href) candidates.add(String(c.href));
+      }
+      for (const m of parsed.content.matchAll(/\[[^\]]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g)) {
+        candidates.add(m[1]);
+      }
+      for (const m of parsed.content.matchAll(/href=["']([^"']+)["']/g)) {
+        candidates.add(m[1]);
+      }
+      const broken = [];
+      for (const rawHref of candidates) {
+        const clean = rawHref.split('#')[0].split('?')[0].trim();
+        if (!clean || /^(mailto:|tel:|javascript:)/i.test(clean)) continue;
+        let pathname = clean;
+        if (/^https?:\/\//i.test(clean)) {
+          if (!clean.startsWith('https://zotopie.com')) continue;
+          pathname = clean.slice('https://zotopie.com'.length) || '/';
+        }
+        if (!pathname.startsWith('/')) continue;
+        const norm = normalizeSlug(pathname);
+        if (norm !== meta.slug && pendingSlugs.has(norm)) {
+          broken.push(`${pathname} (unpublished)`);
+          continue;
+        }
+        const stripped = pathname.replace(/^\/+|\/+$/g, '');
+        const asDir = stripped ? path.join(distDir, stripped, 'index.html') : path.join(distDir, 'index.html');
+        const asFile = stripped ? path.join(distDir, stripped) : path.join(distDir, 'index.html');
+        if (!fs.existsSync(asDir) && !(fs.existsSync(asFile) && fs.statSync(asFile).isFile())) {
+          broken.push(pathname);
+        }
+      }
+      if (broken.length > 0) {
+        errors.push(`Link nội bộ hỏng / chưa đăng: ${broken.join(', ')}`);
+      } else {
+        passedChecks++;
+      }
     }
   } catch (e) {
     errors.push(`Build failed: ${String(e.stderr || e.message).slice(0, 200)}`);
