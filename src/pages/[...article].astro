@@ -21,7 +21,7 @@ interface Props {
 
 const { article } = Astro.props;
 const { meta, bodyMarkdown } = article;
-const htmlBody = renderMarkdownToHtml(bodyMarkdown, Boolean(meta.affiliate));
+const htmlBody = renderMarkdownToHtml(bodyMarkdown, Boolean(meta.affiliate), meta.h1 || meta.title);
 
 const disclosureText =
   meta.lang === 'pt-br'
@@ -77,4 +77,10 @@ const faqLd =
       </aside>
     )}
   </main>
+  <style is:global>
+    .md-table-scroll { width: 100%; overflow-x: auto; margin: 16px 0; -webkit-overflow-scrolling: touch; }
+    .md-table-scroll table { width: 100%; border-collapse: collapse; font-size: 0.92rem; min-width: 480px; }
+    .md-table-scroll th, .md-table-scroll td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e5e7eb; }
+    .md-table-scroll th { background: #f5f3ff; color: #5b21b6; font-weight: 700; }
+  </style>
 </MainLayout>

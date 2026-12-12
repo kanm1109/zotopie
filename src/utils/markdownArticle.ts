@@ -219,26 +219,75 @@ function renderInline(md: string, affiliate: boolean): string {
   return s;
 }
 
-export function renderMarkdownToHtml(md: string, affiliate = false): string {
+export function renderMarkdownToHtml(md: string, affiliate = false, h1Title?: string): string {
   const cleaned = md.replace(/\r\n/g, '\n').replace(/<!--[\s\S]*?-->/g, '');
   const lines = cleaned.split('\n');
   const out: string[] = [];
-  let inList = false;
+  let listType: 'ul' | 'ol' | null = null;
+  let skippedLeadingH1 = false;
 
   const closeList = () => {
-    if (inList) { out.push('</ul>'); inList = false; }
+    if (listType) { out.push(`</${listType}>`); listType = null; }
   };
 
-  for (const rawLine of lines) {
-    const line = rawLine.trim();
+  const isTableRow = (line: string) => line.startsWith('|') && line.endsWith('|') && line.includes('|');
+  const isTableSep = (line: string) => /^\|(?:\s*:?-{3,}:?\s*\|)+$/.test(line);
+  const splitTableRow = (line: string) =>
+    line.slice(1, -1).split('|').map((c) => c.trim());
+
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i].trim();
     if (!line) { closeList(); continue; }
+
+    if (line.startsWith('# ') && !line.startsWith('## ')) {
+      closeList();
+      const headingText = line.slice(2).trim();
+      if (!skippedLeadingH1 && h1Title && headingText.toLowerCase() === h1Title.trim().toLowerCase()) {
+        skippedLeadingH1 = true;
+        continue;
+      }
+      skippedLeadingH1 = true;
+      out.push(`<h2>${renderInline(headingText, affiliate)}</h2>`);
+      continue;
+    }
+
     if (line.startsWith('### ')) { closeList(); out.push(`<h3>${renderInline(line.slice(4), affiliate)}</h3>`); continue; }
     if (line.startsWith('## ')) { closeList(); out.push(`<h2>${renderInline(line.slice(3), affiliate)}</h2>`); continue; }
+
+    // Markdown table: header row + separator row + 0+ body rows
+    if (isTableRow(line) && i + 1 < lines.length && isTableSep(lines[i + 1].trim())) {
+      closeList();
+      const headers = splitTableRow(line);
+      i += 2;
+      const rows: string[][] = [];
+      while (i < lines.length && isTableRow(lines[i].trim())) {
+        rows.push(splitTableRow(lines[i].trim()));
+        i++;
+      }
+      i--; // step back for outer loop increment
+      const thead = `<thead><tr>${headers.map((h) => `<th>${renderInline(h, affiliate)}</th>`).join('')}</tr></thead>`;
+      const tbody = rows.length
+        ? `<tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${renderInline(c, affiliate)}</td>`).join('')}</tr>`).join('')}</tbody>`
+        : '<tbody></tbody>';
+      out.push(`<div class="md-table-scroll"><table>${thead}${tbody}</table></div>`);
+      continue;
+    }
+
     if (line.startsWith('- ') || line.startsWith('* ')) {
-      if (!inList) { out.push('<ul>'); inList = true; }
+      if (listType && listType !== 'ul') closeList();
+      if (!listType) { out.push('<ul>'); listType = 'ul'; }
       out.push(`<li>${renderInline(line.slice(2), affiliate)}</li>`);
       continue;
     }
+
+    const olMatch = line.match(/^\d+\.\s+(.*)$/);
+    if (olMatch) {
+      if (listType && listType !== 'ol') closeList();
+      if (!listType) { out.push('<ol>'); listType = 'ol'; }
+      out.push(`<li>${renderInline(olMatch[1], affiliate)}</li>`);
+      continue;
+    }
+
     closeList();
     out.push(`<p>${renderInline(line, affiliate)}</p>`);
   }
