@@ -13,7 +13,7 @@ on:
         required: true
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   validate-and-propose:
@@ -55,5 +55,5 @@ jobs:
           fi
 
           for f in $FILES; do
-            node scripts/propose-article-gate.mjs --file "$f" --changed-files "$CHANGED_FILES" || true
+            node scripts/propose-article-gate.mjs --file "$f" --changed-files "$CHANGED_FILES"
           done
