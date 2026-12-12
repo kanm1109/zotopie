@@ -48,6 +48,42 @@ if (!branch) {
   branch = execFileSync('git', ['rev-parse', '--abbrev-ref', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).trim();
 }
 
+// Resolve fileArg: if missing from pending/, check rejected/ and restore to pending/
+{
+  const normalizedArg = fileArg.replace(/\\/g, '/').replace(/^\/+/, '');
+  const absFile = path.resolve(ROOT, normalizedArg);
+  if (!fs.existsSync(absFile)) {
+    const baseName = path.basename(normalizedArg);
+    const rejectedRel = `content/articles/rejected/${baseName}`;
+    const rejectedAbs = path.resolve(ROOT, rejectedRel);
+    const pendingRel = `content/articles/pending/${baseName}`;
+    const pendingAbs = path.resolve(ROOT, pendingRel);
+    if (fs.existsSync(rejectedAbs)) {
+      fs.mkdirSync(path.dirname(pendingAbs), { recursive: true });
+      fs.renameSync(rejectedAbs, pendingAbs);
+      fileArg = pendingRel;
+      console.log(`Restored rejected article ${rejectedRel} -> ${pendingRel}`);
+      if (process.env.GITHUB_ACTIONS === 'true' && process.env.DRY_RUN !== '1') {
+        try {
+          execFileSync('git', ['config', 'user.name', 'github-actions[bot]'], { cwd: ROOT, stdio: 'pipe' });
+          execFileSync('git', ['config', 'user.email', '41898282+github-actions[bot]@users.noreply.github.com'], { cwd: ROOT, stdio: 'pipe' });
+          execFileSync('git', ['add', rejectedRel, pendingRel], { cwd: ROOT, stdio: 'pipe' });
+          execFileSync('git', ['commit', '-m', `chore: restore ${baseName} from rejected to pending [skip ci]`], { cwd: ROOT, stdio: 'pipe' });
+          execFileSync('git', ['push', 'origin', `HEAD:${branch}`], { cwd: ROOT, stdio: 'pipe' });
+        } catch (gitErr) {
+          console.error(`Failed to push restored article to ${branch}: ${gitErr.message}`);
+          process.exit(1);
+        }
+      }
+    } else {
+      console.error(`Article file not found in pending/ or rejected/: ${fileArg}`);
+      process.exit(1);
+    }
+  } else {
+    fileArg = normalizedArg;
+  }
+}
+
 function cfPagesBranchSlug(branchName) {
   return String(branchName || 'main').toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 28).replace(/-+$/, '');
 }
