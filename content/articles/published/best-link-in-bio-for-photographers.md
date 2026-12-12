@@ -32,15 +32,13 @@ seeAlso:
   - label: Link-in-Bio Fee Calculator
     href: /tools/link-in-bio-fee-calculator/
   - label: Beacons vs Stan Store for Course Creators
-    href: /compare/beacons-vs-stan-store-for-course-creators/
-  - label: Best Link-in-Bio for Musicians
-    href: /best/link-in-bio-for-musicians/
+    href: /comparisons/beacons-vs-stan-store-for-course-creators/
   - label: Best Link-in-Bio for Etsy Sellers
     href: /best/link-in-bio-for-etsy-sellers/
   - label: Best Link-in-Bio for Coaches
     href: /best/link-in-bio-for-coaches/
   - label: Linktree vs Beacons for Etsy Sellers
-    href: /compare/linktree-vs-beacons-for-etsy-sellers/
+    href: /comparisons/linktree-vs-beacons-for-etsy-sellers/
 ---
 
 # Best Link-in-Bio Tools for Photographers (2026)
